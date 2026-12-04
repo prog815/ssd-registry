@@ -27,7 +27,8 @@
       "https://m.vk.ru/alekseyenin",
       "https://t.me/AlekseyEnin",
       "https://max.ru/channel_prog815",
-      "https://www.linkedin.com/in/eavprog/"
+      "https://www.linkedin.com/in/eavprog/",
+      "https://x.com/EninAleksey"
     ]
   }
 }
@@ -60,7 +61,7 @@
 <!-- /Google tag -->
 
 <!-- Общие ассеты хаба -->
-<script src="https://prog815.github.io/share.js?v=1.0.3" defer></script>
+<script src="https://prog815.github.io/share.js?v1.0.3" defer></script>
 
 <style>
   :root{
@@ -90,7 +91,7 @@
   a:hover{text-decoration:underline;}
   .wrap{max-width:980px;margin:0 auto;padding:0 14px}
 
-  /* Баннер хаба */
+  /* Баннер хаба (v1.0.1 — адаптивный, с тёмной темой) */
   .klassik-banner{display:block;max-width:1200px;margin:0 auto;padding:8px 16px;text-decoration:none;opacity:.9}
   .klassik-banner:hover{opacity:1}
   .klassik-banner img{display:block;width:100%;height:auto}
@@ -192,15 +193,21 @@
     border-radius: 6px; padding: 2px 8px;
   }
 
+  /* Статусы лицензий: полный набор + тёмная тема (фикс бага жёсткого status-active) */
   .status-badge {
     font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 10px; border: 1px solid transparent;
+    white-space: nowrap;
   }
-  .status-active { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
-  .status-neutral { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+  .status-active   { background:#dcfce7; color:#166534; border-color:#bbf7d0; }
+  .status-warning  { background:#fef08a; color:#854d0e; border-color:#fde047; }
+  .status-inactive { background:#fee2e2; color:#991b1b; border-color:#fecaca; }
+  .status-neutral  { background:#f1f5f9; color:#475569; border-color:#e2e8f0; }
 
   @media(prefers-color-scheme:dark){
-    .status-active { background: rgba(22,101,52,.3); color: #86efac; border-color: rgba(22,101,52,.5); }
-    .status-neutral { background: rgba(71,85,105,.3); color: #cbd5e1; border-color: rgba(71,85,105,.5); }
+    .status-active   { background:rgba(22,101,52,.3);  color:#86efac; border-color:rgba(22,101,52,.5); }
+    .status-warning  { background:rgba(133,77,14,.3);  color:#fde047; border-color:rgba(133,77,14,.5); }
+    .status-inactive { background:rgba(153,27,27,.3);  color:#fca5a5; border-color:rgba(153,27,27,.5); }
+    .status-neutral  { background:rgba(71,85,105,.3);  color:#cbd5e1; border-color:rgba(71,85,105,.5); }
   }
 
   .name{
@@ -215,8 +222,9 @@
 
   mark { background:var(--mark); color:inherit; border-radius:2px; padding:0 1px; }
 
-  /* Стили для аккордеона лицензий */
+  /* Стили для аккордеона лицензий (продуктовое ядро ССД) */
   .licenses-wrap { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+  .licenses-head { font-size:13px; font-weight:600; color:var(--muted); margin-bottom:4px; }
   details.license-item {
     background: var(--bg);
     border: 1px solid var(--line);
@@ -230,13 +238,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-weight: 500;
     user-select: none;
   }
   details.license-item summary::-webkit-details-marker { display: none; }
   details.license-item summary:hover { background: var(--accent); }
   details.license-item summary .lic-num { font-family: var(--mono); color: var(--brand-d); }
-  
+  details.license-item summary .lic-vid { color: var(--muted); font-weight: 400; font-size: 12px; }
+
   .lic-content {
     padding: 12px;
     border-top: 1px solid var(--line);
@@ -246,6 +256,7 @@
   .lic-content .vidy-title { font-weight: 600; margin: 10px 0 6px; }
   .lic-content ul { margin: 0; padding-left: 20px; }
   .lic-content li { margin-bottom: 4px; }
+  .lic-content .vidy-empty { color: var(--muted); margin-top: 8px; }
 
   .actions{
     display:flex; flex-wrap:wrap; align-items:center; gap:8px;
@@ -310,6 +321,7 @@
     .wrap{padding:0 12px}
     .name{font-size:16px}
     .searchbar input[type=text], .filters select { width: 100%; max-width:none; }
+    details.license-item summary { flex-wrap: wrap; }
   }
 </style>
 </head>
@@ -317,7 +329,7 @@
 
 <!-- Ссылка на центральный хаб -->
 <a class="klassik-banner" href="https://prog815.github.io/" title="На главную — все справочники">
-  <img src="https://prog815.github.io/banner.svg?v=1.0.0" alt="Экосистема «Классик» — все справочники">
+  <img src="https://prog815.github.io/banner.svg?v=1.0.1" alt="Экосистема «Классик» — все справочники">
 </a>
 
 <div class="wrap">
@@ -379,18 +391,19 @@
       <div>
         <div class="row-label">Первоисточники и текстовые редакции для сверки:</div>
         <a href="https://cbr.ru/" target="_blank" rel="noopener">Официальный сайт Банка России</a> ·
-        <a href="https://github.com/prog815/ssd-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника">О справочнике</a>
+        <a href="https://github.com/prog815/ssd-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника (откроется текст README)">О справочнике</a>
       </div>
       <div>
         <div class="row-label">Экосистема проектов:</div>
-        <a href="https://prog815.github.io/" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
+        <a href="https://prog815.github.io/" target="_blank" rel="noopener" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
       </div>
       <div>
         <div class="row-label">Обсуждение проекта и обратная связь:</div>
         <a href="https://m.vk.ru/alekseyenin" target="_blank" rel="me noopener">ВКонтакте</a> ·
         <a href="https://t.me/AlekseyEnin" target="_blank" rel="me noopener">Telegram</a> ·
         <a href="https://max.ru/channel_prog815" target="_blank" rel="me noopener">MAX</a> ·
-        <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a> ·
+        <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener">X</a>
       </div>
     </div>
 
@@ -416,6 +429,9 @@
   var activeDeepLinkCode = null;
   var view = { list: [], shown: 0 };
   var loadingInterval = null;
+
+  // Миграция на хаб: данные читаются отсюда (тот же origin => CORS не нужен)
+  var HUB_DATA = 'https://prog815.github.io/data/ssd/';
 
   var els = {
     q: document.getElementById('q'),
@@ -468,6 +484,15 @@
   function normName(s){ return String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 
+  // Русское склонение: [1, 2-4, 5+]
+  function plural(n, forms){
+    n = Math.abs(n) % 100; var n1 = n % 10;
+    if (n > 10 && n < 20) return forms[2];
+    if (n1 > 1 && n1 < 5) return forms[1];
+    if (n1 === 1) return forms[0];
+    return forms[2];
+  }
+
   function highlight(text, tokens) {
     if (!tokens || !tokens.length || !text) return esc(text);
     var html = esc(text);
@@ -478,6 +503,26 @@
       html = html.replace(re, '<mark>$1</mark>');
     }
     return html;
+  }
+
+  // Устойчивое форматирование даты: DD.MM.YYYY проходит как есть, ISO переформатируется
+  function formatDate(s) {
+    if (!s) return '';
+    s = String(s).trim();
+    if (s.indexOf('.') !== -1) return s;
+    var p = s.split('-');
+    if (p.length === 3 && /^\d{4}$/.test(p[0])) return p[2] + '.' + p[1] + '.' + p[0];
+    return s;
+  }
+
+  // Цвет статуса лицензии по фактической строке ЦБ (фикс бага жёсткого status-active)
+  function licStatusClass(s){
+    s = String(s == null ? '' : s);
+    if (s.indexOf('Действующ') !== -1) return 'status-active';
+    if (s.indexOf('Приостановлен') !== -1) return 'status-warning';
+    if (s.indexOf('Аннулировать') !== -1 || s.indexOf('Аннулирован') !== -1) return 'status-inactive';
+    if (s.indexOf('Прекращен') !== -1 || s.indexOf('Прекращён') !== -1 || s.indexOf('Отозван') !== -1) return 'status-neutral';
+    return 'status-neutral';
   }
 
   async function loadJsonGz(url){
@@ -496,7 +541,6 @@
     else url.searchParams.delete('code');
     history.replaceState(null, '', url.toString());
   }
-
   function clearCodeFromUrl() { syncCodeToUrl(null); }
 
   function updateClearVisibility() {
@@ -511,15 +555,13 @@
     try{
       startLoadingTicker();
 
-      var base = location.pathname.replace(/index\.html$/, '');
-      if(base.charAt(base.length - 1) !== '/') base += '/';
-
-      var raw = await loadJsonGz(base + 'ssd.json.gz');
-      META = await loadJsonGz(base + 'ssd_meta.json.gz');
+      // Чтение с хаба (миграция). Тот же origin => без CORS; cache:'no-cache' внутри loadJsonGz.
+      var raw = await loadJsonGz(HUB_DATA + 'ssd.json.gz');
+      META = await loadJsonGz(HUB_DATA + 'ssd_meta.json.gz');
 
       if(!Array.isArray(raw)) throw new Error('bad data shape');
 
-      // Маппинг полей из JSON ЦБ в объекты JS
+      // Маппинг полей из JSON ЦБ в объекты JS (ССД: вложенный массив лицензий — продуктовое ядро)
       DATA = raw.map(function(it) {
         return {
           reg_num: String(it['Рег. Номер'] || '').trim(),
@@ -531,45 +573,50 @@
           contacts: String(it['Средства связи'] || '').trim(),
           inn: String(it['ИНН'] || '').trim(),
           ogrn: String(it['ОГРН'] || '').trim(),
-          licenses: it['Лицензии'] || []
+          licenses: Array.isArray(it['Лицензии']) ? it['Лицензии'] : []
         };
       });
 
-      if (META) {
-        els.footstats.textContent = 'В справочнике ' + fmt(META.records_count) + ' записей.';
-        els.footdate.textContent = 'Данные актуальны на: ' + (META.actualization_date || 'неизвестно');
-
-        // Заполняем фильтры
-        var fos = new Set();
-        var vids = new Set();
-        
-        DATA.forEach(function(r) {
-            if (r.fo) fos.add(r.fo);
-            r.licenses.forEach(function(l) {
-                var prefix = l['Номер'].split(' ')[0];
-                if (prefix) vids.add(prefix);
-            });
+      // Статистика футера: ССД — про лицензии, поэтому разбивка по лицензиям, а не по субъектам
+      var totalLic = 0, activeLic = 0;
+      DATA.forEach(function(r){
+        r.licenses.forEach(function(l){
+          totalLic++;
+          if (String(l['Статус'] || '').indexOf('Действующ') !== -1) activeLic++;
         });
+      });
+      var subjects = DATA.length;
+      els.footstats.textContent =
+        'В справочнике ' + fmt(subjects) + ' ' + plural(subjects, ['субъект','субъекта','субъектов']) +
+        ' страхового дела. Лицензий всего: ' + fmt(totalLic) + ' (' + plural(totalLic, ['лицензия','лицензии','лицензий']) +
+        '), действующих: ' + fmt(activeLic) + '.';
+      els.footdate.textContent = 'Данные актуальны на: ' + ((META && META.actualization_date) || 'неизвестно');
 
-        Array.from(fos).sort().forEach(function(s) {
-            var opt = document.createElement('option');
-            opt.value = s;
-            opt.textContent = s;
-            els.filterFo.appendChild(opt);
-        });
-
-        Array.from(vids).sort().forEach(function(s) {
-            var opt = document.createElement('option');
-            opt.value = s;
-            opt.textContent = 'Лицензия ' + s;
-            els.filterVid.appendChild(opt);
-        });
-      }
+      // Заполняем фильтры (без изменений: ФО + префикс номера лицензии)
+      var fos = new Set();
+      var vids = new Set();
+      DATA.forEach(function(r) {
+          if (r.fo) fos.add(r.fo);
+          r.licenses.forEach(function(l) {
+              var prefix = String(l['Номер'] || '').split(' ')[0];
+              if (prefix) vids.add(prefix);
+          });
+      });
+      Array.from(fos).sort().forEach(function(s) {
+          var opt = document.createElement('option');
+          opt.value = s; opt.textContent = s;
+          els.filterFo.appendChild(opt);
+      });
+      Array.from(vids).sort().forEach(function(s) {
+          var opt = document.createElement('option');
+          opt.value = s; opt.textContent = 'Лицензия ' + s;
+          els.filterVid.appendChild(opt);
+      });
 
       stopLoadingTicker();
       els.status.style.display = 'none';
 
-      // Deep link ?code= (используем Рег. Номер)
+      // Deep link ?code= (Рег. Номер) + поддержка ?q= (контракт линейки)
       var urlParams = new URLSearchParams(window.location.search);
       var codeParam = urlParams.get('code');
       if (codeParam) {
@@ -581,6 +628,9 @@
         } else {
           els.q.value = codeParam;
         }
+      } else {
+        var qParam = urlParams.get('q');
+        if (qParam) els.q.value = qParam;
       }
 
       runSearch();
@@ -611,18 +661,24 @@
     var selVid = els.filterVid.value;
 
     view.list = DATA.filter(function(r){
-      // 1. Текстовый поиск (AND по токенам)
+      // 1. Текстовый поиск (AND по токенам). Haystack ССД: реквизиты субъекта + все лицензии.
+      //    Федеральный округ — поле фильтра, поэтому вне haystack (контракт линейки).
+      //    Добавлены new_address и contacts (отображаются в карточке -> должны искались).
       if (tokens.length > 0) {
-        // Собираем строку из данных организации + всех лицензий
-        var licBlob = r.licenses.map(function(l){ return l['Номер'] + ' ' + l['Вид деятельности']; }).join(' ');
-        
+        var licBlob = r.licenses.map(function(l){
+          return String(l['Номер'] || '') + ' ' + String(l['Вид деятельности'] || '') + ' ' +
+                 (Array.isArray(l['Виды страхования']) ? l['Виды страхования'].join(' ') : '');
+        }).join(' ');
+
         var blob = normName(
           r.reg_num + ' ' +
           r.name + ' ' +
           r.inn + ' ' +
           r.ogrn + ' ' +
-          r.address + ' ' +
           r.region + ' ' +
+          r.address + ' ' +
+          r.new_address + ' ' +
+          r.contacts + ' ' +
           licBlob
         );
         for(var i=0; i<tokens.length; i++){
@@ -633,7 +689,7 @@
       // 2. Жесткие фильтры
       if (selFo && r.fo !== selFo) return false;
       if (selVid) {
-        var hasVid = r.licenses.some(function(l){ return l['Номер'].startsWith(selVid); });
+        var hasVid = r.licenses.some(function(l){ return String(l['Номер'] || '').startsWith(selVid); });
         if (!hasVid) return false;
       }
 
@@ -669,7 +725,7 @@
     var total = view.list.length;
     if(total === 0){
       if (activeDeepLinkCode) {
-        els.results.innerHTML = '<div style="padding:32px 4px;text-align:center;color:var(--muted)">Карточка по ссылке не найдена. Возможно, запись удалена из реестра.<br><br>Нажмите «Очистить», чтобы увидеть весь реестр.</div>';
+        els.results.innerHTML = '<div style="padding:32px 4px;text-align:center;color:var(--muted)">Карточка по ссылке не найдена. Возможно, запись удалена из реестра или изменён регистрационный номер.<br><br>Нажмите «Очистить», чтобы увидеть весь реестр.</div>';
       } else {
         els.results.innerHTML = '<div style="padding:32px 4px;text-align:center;color:var(--muted)">Ничего не найдено. Попробуйте изменить запрос или сбросить фильтры.</div>';
       }
@@ -732,61 +788,74 @@
     var nameHtml = highlight(r.name, queryTokens);
     var idHtml = highlight(r.reg_num, queryTokens);
 
-    // Формируем полный текст для "Поделиться"
+    // Формируем полный текст для "Поделиться" (ссылка второй строкой — контракт ССД)
     var shareUrl = window.location.origin + window.location.pathname + '?code=' + r.reg_num;
     var shareTextLines = [
       r.name,
       shareUrl,
-      'Рег. номер: ' + r.reg_num,
-      'ИНН: ' + r.inn,
-      'ОГРН: ' + r.ogrn
+      'Рег. номер: ' + r.reg_num
     ];
+    if (r.inn) shareTextLines.push('ИНН: ' + r.inn);
+    if (r.ogrn) shareTextLines.push('ОГРН: ' + r.ogrn);
+    if (r.region) shareTextLines.push('Регион: ' + r.region);
     if (r.address) shareTextLines.push('Адрес: ' + r.address);
+    if (r.new_address) shareTextLines.push('Новый адрес: ' + r.new_address);
     if (r.contacts) shareTextLines.push('Контакты: ' + r.contacts);
-    
+
     if (r.licenses.length > 0) {
-        shareTextLines.push('Лицензии:');
+        shareTextLines.push('Лицензии (' + r.licenses.length + '):');
         r.licenses.forEach(function(l) {
-            shareTextLines.push('- ' + l['Номер'] + ' (' + l['Статус'] + ')');
+            var line = '- ' + String(l['Номер'] || '');
+            var meta = [];
+            if (l['Статус']) meta.push(String(l['Статус']));
+            if (l['Вид деятельности']) meta.push(String(l['Вид деятельности']));
+            if (meta.length) line += ' (' + meta.join(', ') + ')';
+            shareTextLines.push(line);
         });
     }
 
     var shareText = shareTextLines.join('\n');
 
     var details = [];
-    if (r.inn) details.push('<div><span class="lbl">ИНН:</span> <span class="val">' + highlight(r.inn, queryTokens) + '</span></div>');
-    if (r.ogrn) details.push('<div><span class="lbl">ОГРН:</span> <span class="val">' + highlight(r.ogrn, queryTokens) + '</span></div>');
-    if (r.region) details.push('<div><span class="lbl">Регион:</span> <span class="val">' + highlight(r.region, queryTokens) + '</span></div>');
-    if (r.address) details.push('<div><span class="lbl">Адрес:</span> <span class="val">' + highlight(r.address, queryTokens) + '</span></div>');
-    if (r.new_address) details.push('<div><span class="lbl">Новый адрес:</span> <span class="val">' + highlight(r.new_address, queryTokens) + '</span></div>');
-    if (r.contacts) details.push('<div><span class="lbl">Контакты:</span> <span class="val">' + highlight(r.contacts, queryTokens) + '</span></div>');
+    if (r.inn) details.push('<div title="ИНН субъекта страхового дела"><span class="lbl">ИНН:</span> <span class="val">' + highlight(r.inn, queryTokens) + '</span></div>');
+    if (r.ogrn) details.push('<div title="ОГРН субъекта страхового дела"><span class="lbl">ОГРН:</span> <span class="val">' + highlight(r.ogrn, queryTokens) + '</span></div>');
+    if (r.region) details.push('<div title="Субъект федерации"><span class="lbl">Регион:</span> <span class="val">' + highlight(r.region, queryTokens) + '</span></div>');
+    if (r.address) details.push('<div title="Местонахождение по выгрузке ЦБ"><span class="lbl">Адрес:</span> <span class="val">' + highlight(r.address, queryTokens) + '</span></div>');
+    if (r.new_address) details.push('<div title="Новый адрес (если менялся)"><span class="lbl">Новый адрес:</span> <span class="val">' + highlight(r.new_address, queryTokens) + '</span></div>');
+    if (r.contacts) details.push('<div title="Средства связи из выгрузки ЦБ"><span class="lbl">Контакты:</span> <span class="val">' + highlight(r.contacts, queryTokens) + '</span></div>');
 
-    // Рендер аккордеона лицензий
+    // Рендер аккордеона лицензий (продуктовое ядро ССД) — статус по фактической строке, даты через formatDate
     var licHtml = '';
     if (r.licenses.length > 0) {
-        licHtml = '<div class="licenses-wrap"><div style="font-size:13px; font-weight:600; color:var(--muted); margin-bottom:4px;">Лицензии (' + r.licenses.length + ')</div>';
-        
+        licHtml = '<div class="licenses-wrap"><div class="licenses-head">Лицензии (' + r.licenses.length + ')</div>';
+
         r.licenses.forEach(function(l) {
             var vidyList = '';
-            if (l['Виды страхования'] && l['Виды страхования'].length > 0) {
+            if (l['Виды страхования'] && Array.isArray(l['Виды страхования']) && l['Виды страхования'].length > 0) {
                 vidyList = '<div class="vidy-title">Виды страхования (' + l['Виды страхования'].length + '):</div><ul>';
                 l['Виды страхования'].forEach(function(v) {
                     vidyList += '<li>' + highlight(v, queryTokens) + '</li>';
                 });
                 vidyList += '</ul>';
             } else {
-                vidyList = '<div style="color:var(--muted); margin-top:8px;">Список видов страхования отсутствует</div>';
+                vidyList = '<div class="vidy-empty">Список видов страхования отсутствует</div>';
             }
 
+            var lStatus = String(l['Статус'] || '');
+            var lClass = licStatusClass(lStatus);
+            var lNum = String(l['Номер'] || '');
+            var lVid = String(l['Вид деятельности'] || '');
+
             licHtml += '<details class="license-item">' +
-                '<summary>' +
-                  '<span class="lic-num">' + highlight(l['Номер'], queryTokens) + '</span>' +
-                  '<span class="status-badge status-active">' + esc(l['Статус']) + '</span>' +
+                '<summary title="Раскрыть условия лицензии">' +
+                  '<span class="lic-num">' + highlight(lNum, queryTokens) + '</span>' +
+                  (lVid ? '<span class="lic-vid">' + highlight(lVid, queryTokens) + '</span>' : '') +
+                  '<span class="status-badge ' + lClass + '">' + esc(lStatus) + '</span>' +
                 '</summary>' +
                 '<div class="lic-content">' +
                   '<div class="details-grid">' +
-                    '<div><span class="lbl">Дата выдачи:</span> <span class="val">' + esc(l['Дата выдачи']) + '</span></div>' +
-                    '<div><span class="lbl">Вид деятельности:</span> <span class="val">' + highlight(l['Вид деятельности'], queryTokens) + '</span></div>' +
+                    '<div title="Дата выдачи лицензии"><span class="lbl">Дата выдачи:</span> <span class="val">' + esc(formatDate(l['Дата выдачи'])) + '</span></div>' +
+                    (lVid ? '<div title="Вид деятельности по лицензии"><span class="lbl">Вид деятельности:</span> <span class="val">' + highlight(lVid, queryTokens) + '</span></div>' : '') +
                   '</div>' +
                   vidyList +
                 '</div>' +
@@ -799,15 +868,15 @@
 
     return '<article class="card' + (isHighlight ? ' highlight' : '') + '" title="' + esc(r.name) + '">' +
       '<div class="row1">' +
-        '<span class="id-badge" data-id="' + r.reg_num + '" title="Кликните, чтобы скопировать рег. номер: ' + r.reg_num + '">Рег. № ' + idHtml + '</span>' +
+        '<span class="id-badge" data-id="' + esc(r.reg_num) + '" title="Кликните, чтобы скопировать рег. номер: ' + esc(r.reg_num) + '">Рег. № ' + idHtml + '</span>' +
         foBadge +
       '</div>' +
       '<div class="name">' + nameHtml + '</div>' +
       '<div class="details-grid">' + details.join('') + '</div>' +
       licHtml +
       '<div class="actions">' +
-        '<div class="share-slot" data-id="' + r.reg_num + '" data-share-text="' + esc(shareText) + '">' +
-          '<button type="button" class="action-btn btn-share-fallback" data-id="' + r.reg_num + '" title="Поделиться этой записью" aria-label="Поделиться записью">📤 Поделиться</button>' +
+        '<div class="share-slot" data-id="' + esc(r.reg_num) + '" data-share-text="' + esc(shareText) + '">' +
+          '<button type="button" class="action-btn btn-share-fallback" data-id="' + esc(r.reg_num) + '" title="Поделиться этой записью" aria-label="Поделиться записью">📤 Поделиться</button>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -853,7 +922,7 @@
       navigator.clipboard.writeText(id).then(function(){
         showToast('Скопировано: ' + id);
         try { if (window.ym) window.ym(105817342, 'reachGoal', 'ssd_copy_id'); } catch (e) {}
-        try { if (window.gtag) window.gtag('event', 'copy_id', { id: id }); } catch (e) {}
+        try { if (window.gtag) window.gtag('event', 'copy_id', { id: id, registry: 'ssd' }); } catch (e) {}
       });
       return;
     }
